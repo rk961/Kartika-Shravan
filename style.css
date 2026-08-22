@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: #111827;
+
+    color: white;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 30px;
+}
+
+
+.container {
+
+    width: 90%;
+
+    max-width: 750px;
+
+    text-align: center;
+}
+
+
+h1 {
+
+    font-size: 42px;
+
+    margin-bottom: 10px;
+}
+
+
+.container > p {
+
+    color: #9ca3af;
+
+    margin-bottom: 30px;
+}
+
+
+/* API BUTTONS */
+
+.buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+
+button {
+
+    padding: 14px 24px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+
+button:hover {
+
+    transform: scale(1.05);
+}
+
+
+/* API RESPONSE */
+
+.result {
+
+    background: #1f2937;
+
+    padding: 25px;
+
+    border-radius: 15px;
+
+    text-align: left;
+
+    margin-bottom: 30px;
+}
+
+
+.result h2 {
+
+    text-align: center;
+}
+
+
+#status {
+
+    margin: 15px 0;
+
+    font-weight: bold;
+}
+
+
+pre {
+
+    background: #111827;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    overflow-x: auto;
+
+    white-space: pre-wrap;
+}
+
+
+/* CLICKING GAME */
+
+.click-game {
+
+    padding: 30px;
+
+    background: #4c1d95;
+
+    border-radius: 20px;
+
+    text-align: center;
+}
+
+
+.click-game h2 {
+
+    margin-bottom: 10px;
+}
+
+
+.click-game p {
+
+    color: #ddd6fe;
+
+    margin-bottom: 20px;
+}
+
+
+.game-info {
+
+    display: flex;
+
+    justify-content: space-around;
+
+    margin: 20px 0;
+
+    font-size: 18px;
+}
+
+
+#gameArea {
+
+    position: relative;
+
+    height: 300px;
+
+    background: #111827;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    overflow: hidden;
+
+    border: 2px solid #7c3aed;
+}
+
+
+#heart {
+
+    position: absolute;
+
+    background: transparent;
+
+    font-size: 45px;
+
+    padding: 0;
+
+    display: none;
+
+    cursor: pointer;
+}
+
+
+#gameResult {
+
+    margin-top: 20px;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    min-height: 30px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .game-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}

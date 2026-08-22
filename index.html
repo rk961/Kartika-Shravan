@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Funny API Tester 😂</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>😂 Funny API Tester</h1>
+
+        <p>Test APIs. Get roasted. Survive. 🔥</p>
+
+
+        <!-- API BUTTONS -->
+
+        <div class="buttons">
+
+            <button onclick="callAPI('surprise')">
+                🎁 Surprise Me
+            </button>
+
+            <button onclick="callAPI('roast')">
+                🔥 Roast Me
+            </button>
+
+        </div>
+
+
+        <!-- API RESPONSE -->
+
+        <div class="result">
+
+            <h2>API Response</h2>
+
+            <div id="status">
+                Waiting for API...
+            </div>
+
+            <pre id="response">
+Click a button to test the API 🚀
+            </pre>
+
+        </div>
+
+
+        <!-- CLICKING GAME -->
+
+        <div class="click-game">
+
+            <h2>❤️ Catch The Heart ❤️</h2>
+
+            <p>
+                20 seconds मध्ये जितके hearts पकडता येतील
+                तितके पकड! 😂
+            </p>
+
+
+            <div class="game-info">
+
+                <span>
+                    ⏱️ Time:
+                    <b id="timer">20</b>
+                </span>
+
+                <span>
+                    🏆 Score:
+                    <b id="clickScore">0</b>
+                </span>
+
+            </div>
+
+
+            <div id="gameArea">
+
+                <button id="heart" onclick="catchHeart()">
+                    ❤️
+                </button>
+
+            </div>
+
+
+            <button id="startClickGame" onclick="startClickGame()">
+                🎮 Start Clicking
+            </button>
+
+
+            <div id="gameResult"></div>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
