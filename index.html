@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Funny API Tester 😂</title>
+    <title>Kartika ❤️ Shravan</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
@@ -13,90 +13,69 @@
 
     <div class="container">
 
-        <h1>😂 Funny API Tester</h1>
+        <div class="intro" id="intro">
+            <div class="heart">❤️</div>
 
-        <p>Test APIs. Get roasted. Survive. 🔥</p>
+            <p>एका खास व्यक्तीसाठी...</p>
 
+            <h1>Shravan ❤️</h1>
 
-        <!-- API BUTTONS -->
+            <p class="intro-text">
+                एक छोटंसं surprise आहे तुझ्यासाठी 😜
+            </p>
 
-        <div class="buttons">
-
-            <button onclick="callAPI('surprise')">
-                🎁 Surprise Me
-            </button>
-
-            <button onclick="callAPI('roast')">
-                🔥 Roast Me
-            </button>
-
+            <button onclick="openMessage()">Open कर ❤️</button>
         </div>
 
 
-        <!-- API RESPONSE -->
+        <div class="content hidden" id="content">
 
-        <div class="result">
-
-            <h2>API Response</h2>
-
-            <div id="status">
-                Waiting for API...
-            </div>
-
-            <pre id="response">
-Click a button to test the API 🚀
-            </pre>
-
-        </div>
-
-
-        <!-- CLICKING GAME -->
-
-        <div class="click-game">
-
-            <h2>❤️ Catch The Heart ❤️</h2>
-
-            <p>
-                20 seconds मध्ये जितके hearts पकडता येतील
-                तितके पकड! 😂
+            <p class="message">
+                श्रवण, School पासून आजपर्यंतचा आपला प्रवास खरंच खूप खास आहे.
+                मध्ये कितीही भांडणं झाली, रुसवे-फुगवे झाले तरी शेवटी आपण
+                एकमेकांसोबतच राहिलो. तू माझ्यासाठी खूप खास आहेस आणि आपल्या
+                नात्यात असाच हसरा, वेडा आणि सुंदरपणा कायम राहो. बाकी जास्त
+                काही बोलायची गरज नाही... कारण काही माणसं कितीही बोललो तरी
+                कमीच वाटतात. ❤️
             </p>
 
 
-            <div class="game-info">
+            <div class="game">
 
-                <span>
-                    ⏱️ Time:
-                    <b id="timer">20</b>
-                </span>
+                <p class="game-text">
+                    आता एक छोटासा game 😜<br>
+                    ❤️ आणि 💖 balloons फोडायचे!<br>
+                    पण 💣 ला touch केलंस तर game संपला 😂
+                </p>
 
-                <span>
-                    🏆 Score:
-                    <b id="clickScore">0</b>
-                </span>
+                <button id="startBtn">Game सुरू कर 🎈</button>
+
+
+                <div id="gameArea" class="game-area hidden">
+
+                    <div class="score-board">
+                        <span>❤️ Score: <b id="score">0</b></span>
+                        <span>⏳ Time: <b id="time">30</b>s</span>
+                    </div>
+
+                    <div id="balloonArea"></div>
+
+                </div>
+
+
+                <div id="gameResult" class="result hidden"></div>
 
             </div>
 
 
-            <div id="gameArea">
-
-                <button id="heart" onclick="catchHeart()">
-                    ❤️
-                </button>
-
+            <div class="signature">
+                <p>नेहमी तुझी ❤️</p>
+                <h2>Kartika</h2>
             </div>
-
-
-            <button id="startClickGame" onclick="startClickGame()">
-                🎮 Start Clicking
-            </button>
-
-
-            <div id="gameResult"></div>
 
         </div>
 
     </div>
-
 
     <script src="script.js"></script>
 
