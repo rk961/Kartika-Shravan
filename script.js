@@ -1,249 +1,223 @@
-const BASE_URL = "https://cute-sisters.free.beeceptor.com";
+const intro = document.getElementById("intro");
+const content = document.getElementById("content");
+
+const startBtn = document.getElementById("startBtn");
+const gameArea = document.getElementById("gameArea");
+const balloonArea = document.getElementById("balloonArea");
+
+const scoreText = document.getElementById("score");
+const timeText = document.getElementById("time");
+const gameResult = document.getElementById("gameResult");
+
+let score = 0;
+let timeLeft = 30;
+let gameRunning = false;
+
+let gameTimer;
+let balloonTimer;
 
 
-// ==============================
-// API TESTING
-// ==============================
+function openMessage() {
 
-async function callAPI(type) {
+    intro.style.display = "none";
 
-    const status = document.getElementById("status");
+    content.classList.remove("hidden");
 
-    const responseBox = document.getElementById("response");
-
-    status.innerText = "⏳ Calling API...";
-
-    responseBox.innerText = "";
-
-
-    const startTime = performance.now();
-
-
-    try {
-
-        const response = await fetch(`${BASE_URL}/${type}`);
-
-
-        const endTime = performance.now();
-
-        const responseTime =
-            Math.round(endTime - startTime);
-
-
-        const data = await response.json();
-
-
-        status.innerText =
-            `✅ Status: ${response.status} | ⏱️ ${responseTime} ms`;
-
-
-        responseBox.innerText =
-            JSON.stringify(data, null, 2);
-
-
-    } catch (error) {
-
-        status.innerText = "❌ API Failed";
-
-        responseBox.innerText =
-            error.message;
-
-    }
-
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
 
-
-// ==============================
-// ❤️ CLICKING GAME
-// ==============================
-
-let clickScore = 0;
-
-let timeLeft = 20;
-
-let gameTimer;
-
-let gameRunning = false;
+startBtn.addEventListener("click", startGame);
 
 
+function startGame() {
 
-function startClickGame() {
-
-    clickScore = 0;
-
-    timeLeft = 20;
-
+    score = 0;
+    timeLeft = 30;
     gameRunning = true;
 
+    scoreText.innerText = score;
+    timeText.innerText = timeLeft;
 
-    document.getElementById("clickScore").innerText =
-        clickScore;
+    startBtn.classList.add("hidden");
+    gameResult.classList.add("hidden");
 
-
-    document.getElementById("timer").innerText =
-        timeLeft;
-
-
-    document.getElementById("gameResult").innerText =
-        "";
-
-
-    document.getElementById("startClickGame").style.display =
-        "none";
-
-
-    const heart =
-        document.getElementById("heart");
-
-
-    heart.style.display =
-        "block";
-
-
-    moveHeart();
+    balloonArea.innerHTML = "";
+    gameArea.classList.remove("hidden");
 
 
     gameTimer = setInterval(() => {
 
         timeLeft--;
 
-
-        document.getElementById("timer").innerText =
-            timeLeft;
-
+        timeText.innerText = timeLeft;
 
         if (timeLeft <= 0) {
-
-            endClickGame();
-
+            endGame(false);
         }
 
     }, 1000);
 
+
+    balloonTimer = setInterval(() => {
+
+        if (gameRunning) {
+            createBalloon();
+        }
+
+    }, 700);
+
 }
 
 
+function createBalloon() {
 
-// HEART CLICK
+    const balloon = document.createElement("div");
 
-function catchHeart() {
+    balloon.classList.add("balloon");
+
+
+    const random = Math.random();
+
+
+    /* 80% Love balloons, 20% Bomb */
+
+    if (random < 0.8) {
+
+        balloon.innerText =
+            Math.random() < 0.5 ? "❤️" : "💖";
+
+        balloon.dataset.type = "love";
+
+    } else {
+
+        balloon.innerText = "💣";
+
+        balloon.dataset.type = "bomb";
+    }
+
+
+    const maxLeft =
+        balloonArea.clientWidth - 65;
+
+    balloon.style.left =
+        Math.random() * maxLeft + "px";
+
+
+    const duration =
+        4 + Math.random() * 3;
+
+    balloon.style.animationDuration =
+        duration + "s";
+
+
+    balloon.addEventListener("click", function () {
+
+        if (!gameRunning) return;
+
+
+        if (balloon.dataset.type === "love") {
+
+            score++;
+
+            scoreText.innerText = score;
+
+            balloon.style.transform =
+                "scale(1.8)";
+
+            balloon.style.opacity = "0";
+
+            setTimeout(() => {
+                balloon.remove();
+            }, 150);
+
+
+        } else {
+
+            endGame(true);
+        }
+
+    });
+
+
+    balloonArea.appendChild(balloon);
+
+
+    setTimeout(() => {
+
+        if (balloon.parentNode) {
+            balloon.remove();
+        }
+
+    }, duration * 1000);
+
+}
+
+
+function endGame(hitBomb) {
 
     if (!gameRunning) return;
 
-
-    clickScore++;
-
-
-    document.getElementById("clickScore").innerText =
-        clickScore;
-
-
-    moveHeart();
-
-}
-
-
-
-// MOVE HEART RANDOMLY
-
-function moveHeart() {
-
-    const area =
-        document.getElementById("gameArea");
-
-
-    const heart =
-        document.getElementById("heart");
-
-
-    const maxX =
-        area.clientWidth - 60;
-
-
-    const maxY =
-        area.clientHeight - 60;
-
-
-    const randomX =
-        Math.floor(Math.random() * maxX);
-
-
-    const randomY =
-        Math.floor(Math.random() * maxY);
-
-
-    heart.style.left =
-        randomX + "px";
-
-
-    heart.style.top =
-        randomY + "px";
-
-}
-
-
-
-// GAME OVER
-
-function endClickGame() {
-
     gameRunning = false;
 
-
     clearInterval(gameTimer);
+    clearInterval(balloonTimer);
+
+    gameArea.classList.add("hidden");
+
+    gameResult.classList.remove("hidden");
 
 
-    document.getElementById("heart").style.display =
-        "none";
+    if (hitBomb) {
+
+        gameResult.innerHTML = `
+            💣😂 अरेरे श्रवण! Bomb ला touch केलंस!<br>
+            Kartika म्हणते: <b>"गेम सोड... आधी मला सांभाळ!"</b> 😜❤️
+            <br><br>
+            Final Score: <b>${score}</b> ❤️
+        `;
+
+    } else {
+
+        let message = "";
+
+        if (score >= 25) {
+
+            message =
+                `🏆🔥 वाह! तू तर Love Master निघालास! 😂❤️`;
+
+        } else if (score >= 15) {
+
+            message =
+                `😎❤️ मस्त! Kartika खुश होईल बहुतेक!`;
+
+        } else {
+
+            message =
+                `😂 अजून practice करावी लागेल भावा!`;
+        }
 
 
-    const startButton =
-        document.getElementById("startClickGame");
+        gameResult.innerHTML = `
+            ⏰ Time Up!<br><br>
 
+            ${message}
 
-    startButton.style.display =
-        "inline-block";
+            <br><br>
 
+            तू <b>${score}</b> Love Balloons फोडलेस! ❤️🎈
 
-    startButton.innerText =
-        "🔄 Play Again";
+            <br><br>
 
-
-    let result;
-
-
-    if (clickScore >= 25) {
-
-        result =
-            "👑 CLICK QUEEN! तू भारीच आहेस!";
-
+            आणि शेवटी Kartika कडून एवढंच...<br>
+            <b>"Game मध्ये score कितीही असो, माझ्यासाठी तू कायम special आहेस." ❤️</b>
+        `;
     }
 
-    else if (clickScore >= 15) {
 
-        result =
-            "🔥 Sister Click Master!";
-
-    }
-
-    else if (clickScore >= 8) {
-
-        result =
-            "😂 Not Bad Sister!";
-
-    }
-
-    else {
-
-        result =
-            "😭 Bhava जिंकला! Practice कर!";
-
-    }
-
-
-    document.getElementById("gameResult").innerHTML =
-
-        `🏆 Final Score: ${clickScore}<br><br>${result}`;
-
+    startBtn.innerText = "पुन्हा खेळ 😜";
+    startBtn.classList.remove("hidden");
 }
